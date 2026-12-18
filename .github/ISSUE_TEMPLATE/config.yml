@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
   - name: Contributing guide
-    url: https://github.com/Justindrittenhouse/track-reads/blob/main/CONTRIBUTING.md
+    url: https://github.com/jdrittenhouse/track-reads/blob/main/CONTRIBUTING.md
     about: How to write a read and submit it with Git.
