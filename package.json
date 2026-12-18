@@ -6,7 +6,8 @@
     "start": "eleventy --serve",
     "build": "eleventy",
     "check": "node scripts/check-entries.mjs",
-    "new": "node scripts/new-entry.mjs"
+    "new": "node scripts/new-entry.mjs",
+    "lookup": "node scripts/lookup.mjs"
   },
   "author": "",
   "license": "ISC",
