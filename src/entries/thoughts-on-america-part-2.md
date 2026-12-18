@@ -1,6 +1,6 @@
 ---
 title: "Thoughts on America, Part 2"
-description: "One sentence that makes someone want to press play."
+description: ""      # optional one-line teaser, yours to write
 author: "Justin"
 authorUrl: ""            # optional: your site or profile
 authorLocation: ""       # optional: e.g. "Lisbon, Portugal"
@@ -16,8 +16,4 @@ image: ""                # optional: /images/your-image.jpg (put the file in src
 imageAlt: ""             # required if you add an image: describe it
 ---
 
-Start here. Your read should take about as long as the song: at 230 words a minute,
-this 3:35 track gives you 824 words (741–907 passes). Run `npm run check` to see your count.
-
-Write in your own words and never paste song lyrics. Markdown works: *italics*, **bold**,
-> quotes, and `---` for a section break (it shows as ♪ ♪ ♪).
+<!-- Your words go here. Budget: 824 words (741–907 passes). Run `npm run check` for your count. -->
