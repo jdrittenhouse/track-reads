@@ -1,0 +1,21 @@
+---
+layout: base.njk
+pagination:
+  data: collections.moodList
+  size: 1
+  alias: mood
+permalink: "/moods/{{ mood.slug }}/"
+eleventyComputed:
+  title: "{{ mood.label }} reads"
+  accent: "{{ mood.color }}"
+---
+<section class="page-head mood-head" style="--tag: {{ mood.color }}">
+  <p class="eyebrow">Mood</p>
+  <h1>{{ mood.label }}</h1>
+  <p class="lede">{{ mood.blurb }}</p>
+  {% set total = 0 %}{% for e in mood.entries %}{% set total = total + e.data.seconds %}{% endfor %}
+  {% if mood.entries.length %}<p class="muted">{{ mood.entries.length }} read{{ '' if mood.entries.length == 1 else 's' }}, {{ total | duration }} back to back.</p>{% endif %}
+</section>
+<section class="grid">
+  {% for entry in mood.entries %}{% include "card.njk" %}{% else %}<p>No {{ mood.label | lower }} reads yet. <a href="{{ '/contribute/' | url }}">Write the first one?</a></p>{% endfor %}
+</section>

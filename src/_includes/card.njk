@@ -1,0 +1,15 @@
+{%- set firstMood = moodTags[entry.data.moods[0]] -%}
+<article class="card" data-moods="{{ entry.data.moods | join(' ') }}" data-seconds="{{ entry.data.seconds }}" style="--accent: {{ firstMood.color if firstMood else '#999' }}">
+  <a href="{{ entry.url | url }}" class="card-link">
+    {% if entry.data.image %}<img class="card-img" src="{{ entry.data.image | url }}" alt="{{ entry.data.imageAlt or '' }}" loading="lazy">{% else %}<div class="card-img card-img--groove" aria-hidden="true"></div>{% endif %}
+    <div class="card-body">
+      <p class="card-track">♪ {{ entry.data.track.title }} · {{ entry.data.track.artist }}</p>
+      <h3>{{ entry.data.title }}</h3>
+      <p class="card-meta">{{ entry.data.seconds | duration }} read · by {{ entry.data.author }}</p>
+    </div>
+  </a>
+  <div class="card-tags">
+    {% for m in entry.data.moods %}<a class="tag" style="--tag: {{ moodTags[m].color }}" href="{{ ('/moods/' + m + '/') | url }}">{{ moodTags[m].label }}</a>{% endfor %}
+    <button class="list-toggle" data-list-toggle="{{ entry.fileSlug }}" aria-pressed="false" title="Add to my reading list">＋ List</button>
+  </div>
+</article>

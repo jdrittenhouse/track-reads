@@ -1,0 +1,9 @@
+{
+  "title": "Track Reads",
+  "tagline": "Stories that last exactly one song.",
+  "wordsPerMinute": 230,
+  "budgetTolerance": 0.1,
+  "repoUrl": "https://github.com/jdrittenhouse/track-reads",
+  "donateUrl": "",
+  "donateLabel": "Help cover hosting and editing"
+}

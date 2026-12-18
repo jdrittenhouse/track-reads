@@ -1,0 +1,5 @@
+---
+permalink: /entries.json
+eleventyExcludeFromCollections: true
+---
+[{% for e in collections.entries %}{{ { slug: e.fileSlug, url: (e.url | url), title: e.data.title, author: e.data.author, moods: e.data.moods, seconds: e.data.seconds, track: e.data.track.title + ' · ' + e.data.track.artist, trackUrl: e.data.track.url } | json | safe }}{% if not loop.last %},{% endif %}{% endfor %}]

@@ -1,0 +1,41 @@
+---
+layout: base.njk
+bodyClass: home
+---
+<section class="hero">
+  <div class="hero-disc" aria-hidden="true"><span></span></div>
+  <div>
+    <h1>{{ site.tagline }}</h1>
+    <p class="lede">Every read here is written to the length of one track. Press play, start reading, and you'll finish together. Pick a mood, stack a few, and build yourself a reading list for the next half hour.</p>
+  </div>
+</section>
+
+<section class="mixer" aria-labelledby="mixer-title">
+  <h2 id="mixer-title">How are you feeling?</h2>
+  <div class="mood-chips" role="group" aria-label="Filter by mood">
+    {% for slug, m in moodTags %}
+      <button class="chip" data-mood="{{ slug }}" aria-pressed="false" style="--tag: {{ m.color }}" title="{{ m.blurb }}">{{ m.label }}</button>
+    {% endfor %}
+  </div>
+  <div class="mixer-row">
+    <label>I have <select data-time-limit>
+      <option value="0">any amount of</option>
+      <option value="300">5 minutes</option>
+      <option value="600">10 minutes</option>
+      <option value="1200">20 minutes</option>
+      <option value="1800">30 minutes</option>
+      <option value="3600">an hour</option>
+    </select> time</label>
+    <button class="btn" data-build-list>Make me a reading list</button>
+    <span class="mixer-status" data-mixer-status aria-live="polite"></span>
+  </div>
+</section>
+
+<section class="grid" data-grid>
+  {% for entry in collections.entries %}
+    {% include "card.njk" %}
+  {% else %}
+    <p>The first read is on its way.</p>
+  {% endfor %}
+</section>
+<p class="empty" data-empty hidden>Nothing in that mix yet. <a href="{{ '/contribute/' | url }}">Write the first one?</a></p>

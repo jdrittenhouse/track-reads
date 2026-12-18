@@ -1,0 +1,92 @@
+name: Submit a read
+description: Send us your story, history or lecture paired with a song. No Git needed.
+title: "[Read] "
+labels: ["submission", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for writing! Your piece should take about as long to read as your song takes to play.
+        At 230 words a minute, multiply the track's minutes by 230: a 4:00 song is about 920 words.
+        An editor reads every submission before it goes live, and you'll be credited by name.
+  - type: input
+    id: title
+    attributes:
+      label: Title of your read
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Your name as you'd like it credited
+    validations:
+      required: true
+  - type: input
+    id: author_url
+    attributes:
+      label: Link for your credit (optional)
+      placeholder: https://your-site.example
+  - type: input
+    id: location
+    attributes:
+      label: Where you're writing from (optional)
+      placeholder: Lisbon, Portugal
+  - type: input
+    id: track_url
+    attributes:
+      label: Song link (Spotify track or YouTube video)
+      placeholder: https://open.spotify.com/track/...
+    validations:
+      required: true
+  - type: input
+    id: track
+    attributes:
+      label: Song title and artist
+      placeholder: "Clair de Lune · Claude Debussy"
+    validations:
+      required: true
+  - type: input
+    id: duration
+    attributes:
+      label: Track length
+      placeholder: "4:21"
+    validations:
+      required: true
+  - type: checkboxes
+    id: moods
+    attributes:
+      label: Moods (pick 1 to 3)
+      options:
+        - label: Wistful
+        - label: Electric
+        - label: Brooding
+        - label: Uplifting
+        - label: Curious
+        - label: Tender
+        - label: Restless
+        - label: Playful
+        - label: Calm
+        - label: Defiant
+        - label: Nostalgic
+        - label: Mysterious
+  - type: textarea
+    id: story
+    attributes:
+      label: Your read
+      description: Paste it here. Markdown is fine. Please don't include song lyrics.
+    validations:
+      required: true
+  - type: textarea
+    id: image
+    attributes:
+      label: Image (optional)
+      description: Drag in an image you made or have the rights to, and describe it in a sentence.
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Rights
+      options:
+        - label: This is my original writing and I license it to Track Reads under CC BY 4.0, with credit to me.
+          required: true
+        - label: It doesn't include song lyrics or anyone else's copyrighted text beyond a short quote.
+          required: true

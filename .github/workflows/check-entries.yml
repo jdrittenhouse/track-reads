@@ -1,0 +1,27 @@
+name: Check entries
+
+on:
+  pull_request:
+    paths:
+      - "src/entries/**"
+      - "src/_data/**"
+      - "scripts/**"
+      - "src/_includes/**"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Word budget and mood tags
+        run: npm run check
+      - name: Site builds
+        run: npm run build

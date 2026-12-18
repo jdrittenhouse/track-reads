@@ -1,0 +1,14 @@
+{
+  "wistful":     { "label": "Wistful",     "blurb": "Looking back with a soft ache.",            "color": "#8fa7d6" },
+  "electric":    { "label": "Electric",    "blurb": "Fast, bright, can't sit still.",           "color": "#f2c14e" },
+  "brooding":    { "label": "Brooding",    "blurb": "Dark rooms and long thoughts.",            "color": "#6b5b95" },
+  "uplifting":   { "label": "Uplifting",   "blurb": "Stories that leave you lighter.",          "color": "#7bc47f" },
+  "curious":     { "label": "Curious",     "blurb": "History, science, and how things work.",   "color": "#4fb3bf" },
+  "tender":      { "label": "Tender",      "blurb": "Love, friendship, small kindnesses.",      "color": "#f28fad" },
+  "restless":    { "label": "Restless",    "blurb": "Road trips, leaving, and arriving.",       "color": "#e07a5f" },
+  "playful":     { "label": "Playful",     "blurb": "Light, funny, a little absurd.",           "color": "#f4a261" },
+  "calm":        { "label": "Calm",        "blurb": "Slow breaths and quiet places.",           "color": "#a8c5b5" },
+  "defiant":     { "label": "Defiant",     "blurb": "Standing up, pushing back, refusing.",     "color": "#d1495b" },
+  "nostalgic":   { "label": "Nostalgic",   "blurb": "Another decade, another you.",             "color": "#c9a66b" },
+  "mysterious":  { "label": "Mysterious",  "blurb": "Unsolved, unexplained, half seen.",        "color": "#5c7aa8" }
+}

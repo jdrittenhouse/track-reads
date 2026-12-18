@@ -1,0 +1,13 @@
+---
+layout: base.njk
+title: My reading list
+permalink: /reading-list/
+---
+<section class="page-head">
+  <h1>My reading list</h1>
+  <p class="lede">Saved on this device only. Add reads with the ＋ buttons, then play them in order like an album.</p>
+  <p class="list-total" data-list-total></p>
+</section>
+<ol class="reading-list" data-reading-list></ol>
+<p class="empty" data-list-empty hidden>Your list is empty. <a href="{{ '/' | url }}">Pick a mood</a> to start one.</p>
+<p><button class="btn btn-ghost" data-clear-list hidden>Clear the list</button></p>

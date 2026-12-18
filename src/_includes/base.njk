@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="{{ lang or 'en' }}" data-wpm="{{ site.wordsPerMinute }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ description or site.tagline }}">
+  <meta property="og:title" content="{{ title or site.title }}">
+  <meta property="og:description" content="{{ description or site.tagline }}">
+  {% if image %}<meta property="og:image" content="{{ image | url }}">{% endif %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/css/style.css' | url }}">
+  <script>window.TR_BASE = "{{ '/' | url }}";</script>
+</head>
+<body class="{{ bodyClass }}" {% if accent %}style="--accent: {{ accent }}"{% endif %}>
+  <header class="masthead">
+    <a class="brand" href="{{ '/' | url }}"><span class="brand-disc" aria-hidden="true"></span>{{ site.title }}</a>
+    <nav>
+      <a href="{{ '/moods/' | url }}">Moods</a>
+      <a href="{{ '/reading-list/' | url }}">My list <span class="list-count" data-list-count></span></a>
+      <a href="{{ '/about/' | url }}">About</a>
+      <a href="{{ '/contribute/' | url }}" class="nav-cta">Write one</a>
+    </nav>
+  </header>
+  <main>
+    {{ content | safe }}
+  </main>
+  <footer class="site-footer">
+    <p>{{ site.tagline }} Stories are © their authors and shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Music stays with the artists: we only link to it.</p>
+    <p>
+      <a href="{{ site.repoUrl }}">Source on GitHub</a>
+      {% if site.donateUrl %} · <a href="{{ site.donateUrl }}">{{ site.donateLabel }}</a>{% endif %}
+    </p>
+  </footer>
+  <script src="{{ '/js/site.js' | url }}" defer></script>
+</body>
+</html>

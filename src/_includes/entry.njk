@@ -1,0 +1,48 @@
+---
+layout: base.njk
+bodyClass: entry-page
+---
+<article class="entry" data-seconds="{{ seconds }}" data-slug="{{ page.fileSlug }}">
+  <div class="song-progress" aria-hidden="true">
+    <div class="song-progress-track" data-song-bar></div>
+    <div class="song-progress-read" data-read-bar></div>
+  </div>
+
+  <header class="entry-head">
+    {% if image %}<img class="entry-hero" src="{{ image | url }}" alt="{{ imageAlt or '' }}">{% endif %}
+    <p class="card-tags">
+      {% for m in moods %}<a class="tag" style="--tag: {{ moodTags[m].color }}" href="{{ ('/moods/' + m + '/') | url }}">{{ moodTags[m].label }}</a>{% endfor %}
+    </p>
+    <h1>{{ title }}</h1>
+    {% if description %}<p class="entry-dek">{{ description }}</p>{% endif %}
+    <p class="entry-byline">by {% if authorUrl %}<a href="{{ authorUrl }}">{{ author }}</a>{% else %}{{ author }}{% endif %}{% if authorLocation %} · {{ authorLocation }}{% endif %} · {{ page.date | readableDate }}</p>
+  </header>
+
+  <aside class="player">
+    <div class="player-info">
+      <p class="player-label">Press play, then read</p>
+      <p class="player-track">♪ <strong>{{ track.title }}</strong> · {{ track.artist }} <span class="muted">({{ seconds | duration }})</span></p>
+      <p class="player-budget">{{ wordCount }} words, written to a budget of {{ budget }} ({{ site.wordsPerMinute }} words a minute)</p>
+      <div class="player-actions">
+        <button class="btn" data-start-reading>▶ Start the clock</button>
+        <a class="btn btn-ghost" href="{{ track.url }}" target="_blank" rel="noopener">Open in {% if embed.service == 'spotify' %}Spotify{% elif embed.service == 'youtube' %}YouTube{% else %}player{% endif %}</a>
+        <button class="btn btn-ghost" data-list-toggle="{{ page.fileSlug }}" aria-pressed="false">＋ Reading list</button>
+      </div>
+      <p class="pace" data-pace aria-live="polite" hidden></p>
+    </div>
+    {% if embed %}
+    <div class="embed embed--{{ embed.service }}">
+      <iframe src="{{ embed.embed }}" title="{{ track.title }} by {{ track.artist }}" loading="lazy"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    {% endif %}
+  </aside>
+
+  <div class="entry-body prose">
+    {{ content | safe }}
+  </div>
+
+  <footer class="entry-foot">
+    <p class="entry-end">♪ That's the song. <a href="{{ ('/moods/' + moods[0] + '/') | url }}">More {{ moodTags[moods[0]].label | lower }} reads →</a></p>
+  </footer>
+</article>

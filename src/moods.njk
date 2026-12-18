@@ -1,0 +1,15 @@
+---
+layout: base.njk
+title: Moods
+permalink: /moods/
+---
+<section class="page-head"><h1>Read by mood</h1><p class="lede">Each read carries one to three moods. Pick one to see everything in it.</p></section>
+<section class="mood-index">
+  {% for m in collections.moodList %}
+  <a class="mood-tile" href="{{ ('/moods/' + m.slug + '/') | url }}" style="--tag: {{ m.color }}">
+    <strong>{{ m.label }}</strong>
+    <span>{{ m.blurb }}</span>
+    <em>{{ m.entries.length }} read{{ '' if m.entries.length == 1 else 's' }}</em>
+  </a>
+  {% endfor %}
+</section>
