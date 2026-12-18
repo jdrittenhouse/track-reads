@@ -35,6 +35,7 @@ if (fs.existsSync(file)) { console.error(`${file} already exists`); process.exit
 
 const q = (s) => `"${String(s).replace(/"/g, '\\"')}"`;
 const tpl = fs.readFileSync("templates/entry-template.md", "utf8")
+  .replace(/^# .*\n/gm, "")
   .replace(/^title: .*$/m, `title: ${q(title)}`)
   .replace(/^author: .*$/m, `author: ${q(opt("author") || site.defaultAuthor || "Your name")}`)
   .replace(/^date: .*$/m, `date: ${new Date().toISOString().slice(0, 10)}`)
