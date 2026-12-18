@@ -17,13 +17,14 @@ if (!title) { console.error('Give a title: npm run new -- "My title" --track "So
 
 let track = opt("track") || "Song title", artist = opt("artist") || "Artist";
 let duration = opt("duration"), url = opt("url"), found = null;
-if ((!duration || !url) && opt("track")) {
+if (opt("track")) {
   process.stdout.write(`Looking up "${track}" by ${artist}… `);
   found = await lookup(track, artist);
   console.log(found.seconds ? `found ${found.duration}.` : "no match.");
   if (found.seconds) { track = found.song; artist = found.artist; }
   duration ||= found.duration;
-  url ||= found.spotifyUrl || found.youtubeUrl;
+  // The embedded player: an exact Spotify track if we have one, otherwise YouTube (full song, no sign-in).
+  url ||= (!found.spotifyIsSearch && found.spotifyUrl) || found.youtubeUrl || found.spotifyUrl;
 }
 duration ||= "4:00";
 const seconds = parseDuration(duration);
@@ -42,6 +43,9 @@ const tpl = fs.readFileSync("templates/entry-template.md", "utf8")
   .replace(/^draft: .*$/m, "draft: true")
   .replace(/^  duration: .*$/m, `  duration: "${formatDuration(seconds)}"`)
   .replace(/^  url: .*$/m, `  url: ${url || "https://open.spotify.com/track/REPLACE_ME"}`)
+  .replace(/^  spotify:.*$/m, `  spotify: ${found?.spotifyUrl || ""}`)
+  .replace(/^  apple:.*$/m, `  apple: ${found?.appleUrl || ""}`)
+  .replace(/^  youtube:.*$/m, `  youtube: ${found?.youtubeUrl || ""}`)
   .replace(/^  title: .*$/m, `  title: ${q(track)}`)
   .replace(/^  artist: .*$/m, `  artist: ${q(artist)}`)
   .replace(/^moods: .*$/m, `moods: [${(opt("moods") || "curious").split(",").map((s) => s.trim()).join(", ")}]`)
@@ -50,6 +54,7 @@ fs.writeFileSync(file, tpl);
 console.log(`\nCreated ${file}`);
 console.log(`♪ ${track} · ${artist}  ${formatDuration(seconds)}`);
 console.log(`Word budget: ${budget} words (aim for ${min}–${max}) at ${site.wordsPerMinute} wpm`);
-if (url) console.log(`Link: ${url}`);
+if (url) console.log(`Player: ${url}`);
+for (const [k, v] of [["Spotify", found?.spotifyUrl], ["Apple Music", found?.appleUrl], ["YouTube", found?.youtubeUrl]]) if (v) console.log(`${k}: ${v}`);
 if (found?.lyricsUrl) console.log(`Lyrics to read while you write (never paste them in): ${found.lyricsUrl}`);
 console.log(`\nIt's a draft: it shows in "npm start" but won't publish until you delete "draft: true".`);

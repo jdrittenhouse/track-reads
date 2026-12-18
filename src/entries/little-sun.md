@@ -12,6 +12,9 @@ track:
   artist: "The Beatles"
   url: https://www.youtube.com/watch?v=xUNqsfFUwhY
   duration: "3:06"
+  spotify: https://open.spotify.com/search/Here%20Comes%20the%20Sun%20The%20Beatles
+  apple: https://music.apple.com/us/album/here-comes-the-sun/1441164426?i=1441164589
+  youtube: https://www.youtube.com/watch?v=xUNqsfFUwhY
 image: ""                # optional: /images/your-image.jpg (put the file in src/images/)
 imageAlt: ""             # required if you add an image: describe it
 ---

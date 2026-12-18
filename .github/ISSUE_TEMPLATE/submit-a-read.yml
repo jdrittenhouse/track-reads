@@ -34,7 +34,8 @@ body:
   - type: input
     id: track_url
     attributes:
-      label: Song link (Spotify track or YouTube video)
+      label: Song link (Spotify, Apple Music or YouTube)
+      description: One is enough. We'll add the other services for you.
       placeholder: https://open.spotify.com/track/...
     validations:
       required: true

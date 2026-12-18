@@ -25,7 +25,7 @@ Pick a song you love. Write something that takes exactly as long to read as the 
 ## The ground rules
 
 - Your own original writing. Quote sparingly and **never paste song lyrics**.
-- Link the song on Spotify or YouTube. We never host audio.
+- Link the song on Spotify, Apple Music or YouTube. We add the others and never host audio.
 - Pick one to three moods from the list.
 - You keep your copyright and license the piece to the site under CC BY 4.0, so it's shared with your name on it.
 - Every submission is read by an editor before it goes live.

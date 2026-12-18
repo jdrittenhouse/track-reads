@@ -21,7 +21,9 @@ for (const file of files) {
   for (const key of ["title", "author", "date", "moods", "track"]) if (data[key] == null || data[key] === "") errors.push(`missing "${key}"`);
   const t = data.track || {};
   for (const key of ["title", "artist", "url", "duration"]) if (!t[key]) errors.push(`missing "track.${key}"`);
-  if (t.url && !trackEmbed(t.url)) errors.push(`track.url must be a Spotify track or YouTube video link (got ${t.url})`);
+  if (t.url && !trackEmbed(t.url)) errors.push(`track.url must be a Spotify, Apple Music or YouTube link (got ${t.url})`);
+  for (const [key, service] of [["spotify", "spotify"], ["apple", "apple"], ["youtube", "youtube"]])
+    if (t[key] && trackEmbed(t[key])?.service !== service) errors.push(`track.${key} doesn't look like a ${service} link (got ${t[key]})`);
 
   const ms = Array.isArray(data.moods) ? data.moods : [];
   if (data.moods && !Array.isArray(data.moods)) errors.push("moods must be a list, like [wistful, curious]");

@@ -158,6 +158,18 @@ nav a:hover { color: var(--ink); }
 .embed iframe { width: 100%; border: 0; border-radius: 12px; display: block; }
 .embed--spotify iframe { height: 152px; }
 .embed--youtube iframe { aspect-ratio: 16 / 9; height: auto; }
+.embed--apple iframe { height: 175px; }
+.embed-switch { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 12.5px; color: var(--muted); margin: 8px 0 0 !important; }
+.embed-switch button { font: 600 12px var(--sans); background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 2px 9px; cursor: pointer; }
+.embed-switch button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.listen { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px; }
+.listen-label { font-size: 13px; color: var(--muted); margin-right: 2px; }
+.listen-btn { font: 600 13.5px var(--sans); text-decoration: none; padding: 5px 12px; border-radius: 999px; border: 1.5px solid var(--svc); color: var(--ink); }
+.listen-btn:hover { background: var(--svc); color: #fff; }
+.listen-btn--spotify { --svc: #1db954; }
+.listen-btn--apple { --svc: #fa2d48; }
+.listen-btn--youtube { --svc: #ff0033; }
+.listen-btn.is-preferred { background: var(--svc); color: #fff; }
 @media (max-width: 760px) { .player { grid-template-columns: 1fr; } }
 .pace-pill {
   position: fixed; right: 18px; bottom: 18px; z-index: 20; display: flex; gap: 10px; align-items: center;

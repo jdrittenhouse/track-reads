@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { parseDuration, formatDuration, wordBudget, countWords, budgetRange, trackEmbed, moods } from "./scripts/lib.mjs";
+import { parseDuration, formatDuration, wordBudget, countWords, budgetRange, trackEmbed, trackLinks, moods } from "./scripts/lib.mjs";
 
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/images": "images", "src/css": "css", "src/js": "js" });
@@ -19,6 +19,7 @@ export default function (eleventyConfig) {
     budget: (data) => (data.track ? wordBudget(parseDuration(data.track.duration)) : undefined),
     budgetRange: (data) => (data.track ? budgetRange(wordBudget(parseDuration(data.track.duration))) : undefined),
     embed: (data) => (data.track ? trackEmbed(data.track.url) : undefined),
+    listen: (data) => (data.track ? trackLinks(data.track) : []),
     wordCount: (data) => (data.track && data.page?.inputPath ? countWords(fs.readFileSync(data.page.inputPath, "utf8")) : undefined),
   });
 

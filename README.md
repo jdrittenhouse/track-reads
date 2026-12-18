@@ -6,7 +6,7 @@ Every read on Track Reads is a short history, story, lecture or memory written t
 
 ## The mission
 
-We want a global, open library of song-length writing, credited to the people who write it. Anyone can contribute. Every piece is read by an editor before it goes live, and music is only ever linked (Spotify or YouTube), never hosted.
+We want a global, open library of song-length writing, credited to the people who write it. Anyone can contribute. Every piece is read by an editor before it goes live, and music is only ever linked (Spotify, Apple Music and YouTube), never hosted. Readers pick their favorite service and the site remembers it.
 
 ## Support the project
 

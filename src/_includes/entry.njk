@@ -25,15 +25,21 @@ bodyClass: entry-page
       <p class="player-budget">{{ wordCount }} words, written to a budget of {{ budget }} ({{ site.wordsPerMinute }} words a minute)</p>
       <div class="player-actions">
         <button class="btn" data-start-reading>▶ Start the clock</button>
-        <a class="btn btn-ghost" href="{{ track.url }}" target="_blank" rel="noopener">Open in {% if embed.service == 'spotify' %}Spotify{% elif embed.service == 'youtube' %}YouTube{% else %}player{% endif %}</a>
         <button class="btn btn-ghost" data-list-toggle="{{ page.fileSlug }}" aria-pressed="false">＋ Reading list</button>
       </div>
+      {% if listen.length %}
+      <div class="listen" role="group" aria-label="Listen on">
+        <span class="listen-label">Listen on</span>
+        {% for l in listen %}<a class="listen-btn listen-btn--{{ l.service }}" href="{{ l.url }}" target="_blank" rel="noopener" data-listen="{{ l.service }}"{% if l.embed %} data-embed="{{ l.embed }}"{% endif %}>{{ l.label }}</a>{% endfor %}
+      </div>
+      {% endif %}
       <p class="pace" data-pace aria-live="polite" hidden></p>
     </div>
     {% if embed %}
-    <div class="embed embed--{{ embed.service }}">
+    <div class="embed embed--{{ embed.service }}" data-embed-box>
       <iframe src="{{ embed.embed }}" title="{{ track.title }} by {{ track.artist }}" loading="lazy"
         allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      {% if listen.length > 1 %}<p class="embed-switch">Player: {% for l in listen %}{% if l.embed %}<button type="button" data-player="{{ l.service }}" aria-pressed="{{ 'true' if l.service == embed.service else 'false' }}">{{ l.label }}</button>{% endif %}{% endfor %}</p>{% endif %}
     </div>
     {% endif %}
   </aside>

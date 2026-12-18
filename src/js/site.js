@@ -118,6 +118,26 @@
     tick();
   }
 
+  /* ---------- favourite player: remembered per device ---------- */
+  const PKEY = "track-reads:player";
+  const box = $("[data-embed-box]");
+  function usePlayer(service, remember) {
+    const link = $(`[data-listen="${service}"]`);
+    if (!link) return;
+    if (remember) localStorage.setItem(PKEY, service);
+    $$("[data-listen]").forEach((a) => a.classList.toggle("is-preferred", a.dataset.listen === service));
+    if (box && link.dataset.embed) {
+      const frame = $("iframe", box);
+      if (frame.src !== link.dataset.embed) frame.src = link.dataset.embed;
+      box.className = `embed embed--${service}`;
+      $$("[data-player]", box).forEach((b) => b.setAttribute("aria-pressed", b.dataset.player === service));
+    }
+  }
+  $$("[data-player]").forEach((b) => b.addEventListener("click", () => usePlayer(b.dataset.player, true)));
+  $$("[data-listen]").forEach((a) => a.addEventListener("click", () => localStorage.setItem(PKEY, a.dataset.listen)));
+  const fav = localStorage.getItem(PKEY);
+  if (fav) usePlayer(fav, false);
+
   /* ---------- reading list page ---------- */
   const listEl = $("[data-reading-list]");
   if (listEl) {

@@ -12,6 +12,9 @@ track:
   artist: "Jesse Welles"
   url: https://www.youtube.com/watch?v=YWKbxok7Shs
   duration: "3:35"
+  spotify: https://open.spotify.com/search/Horses%20Jesse%20Welles
+  apple: https://music.apple.com/us/album/horses/1790226091?i=1790226097
+  youtube: https://www.youtube.com/watch?v=YWKbxok7Shs
 image: ""                # optional: /images/your-image.jpg (put the file in src/images/)
 imageAlt: ""             # required if you add an image: describe it
 ---

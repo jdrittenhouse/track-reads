@@ -7,11 +7,13 @@
 // Sources (all free, run from your Mac):
 //   - Apple's iTunes Search API for the official track length (no key needed)
 //   - YouTube search for a video link (no key needed)
-//   - Spotify Web API for a Spotify link, only if SPOTIFY_CLIENT_ID and
-//     SPOTIFY_CLIENT_SECRET are set (free app at developer.spotify.com)
+//   - Apple Music link from the same iTunes lookup
+//   - Spotify Web API for an exact Spotify track link, if SPOTIFY_CLIENT_ID and
+//     SPOTIFY_CLIENT_SECRET are set (free app at developer.spotify.com).
+//     Without them you get a Spotify search link for the song instead.
 // Lyrics are linked, never downloaded or stored: they're copyrighted and the
 // site's rule is no lyrics in reads.
-import { wordBudget, budgetRange, formatDuration, site } from "./lib.mjs";
+import { wordBudget, budgetRange, formatDuration, site, spotifySearchUrl } from "./lib.mjs";
 
 const UA = { "User-Agent": "Mozilla/5.0 (Macintosh) track-reads-lookup", "Accept-Language": "en" };
 const norm = (s = "") => s.toLowerCase().normalize("NFKD").replace(/[^\w\s]/g, "").replace(/\s+/g, " ").trim();
@@ -89,11 +91,12 @@ export async function lookup(song, artist) {
     budget,
     range: budget ? budgetRange(budget) : null,
     wpm: site.wordsPerMinute,
-    spotifyUrl: sp?.url || null,
+    spotifyUrl: sp?.url || spotifySearchUrl(best?.title || song, best?.artist || artist),
+    spotifyIsSearch: !sp?.url,
     youtubeUrl: yt[0]?.url || null,
     youtubeTitle: yt[0]?.title || null,
     youtubeLength: yt[0]?.length || null,
-    appleUrl: best?.appleUrl || null,
+    appleUrl: best?.appleUrl ? best.appleUrl.replace(/[?&]uo=\d+/, "").replace(/\?$/, "") : null,
     lyricsUrl: `https://genius.com/search?q=${encodeURIComponent(`${artist} ${song}`)}`,
     otherMatches: apple.slice(1, 4).map((a) => `${a.title} · ${a.artist} (${a.album}) ${formatDuration(a.seconds)}`),
   };
@@ -110,7 +113,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   console.log(`\n♪ ${r.song} · ${r.artist}${r.album ? `  (${r.album})` : ""}`);
   console.log(`  Length:       ${r.duration}`);
   console.log(`  Word budget:  ${r.budget} words at ${r.wpm} wpm (aim for ${r.range.min}–${r.range.max})`);
-  if (r.spotifyUrl) console.log(`  Spotify:      ${r.spotifyUrl}`);
+  console.log(`  Spotify:      ${r.spotifyUrl}${r.spotifyIsSearch ? "  (search link; add a Spotify key for the exact track)" : ""}`);
   if (r.youtubeUrl) console.log(`  YouTube:      ${r.youtubeUrl}  "${r.youtubeTitle}" (${r.youtubeLength})`);
   if (r.appleUrl) console.log(`  Apple Music:  ${r.appleUrl}`);
   console.log(`  Lyrics:       ${r.lyricsUrl}  (for reading only; never paste lyrics into a read)`);
