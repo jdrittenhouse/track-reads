@@ -4,7 +4,7 @@ Thanks for wanting to write for Track Reads! Here's everything you need.
 
 ## The brief
 
-1. **Pick a song.** Anything on Spotify or YouTube.
+1. **Pick a song.** Anything on Spotify, Apple Music or YouTube.
 2. **Write something that lasts as long as it plays.** A story, a slice of history, a mini lecture, a memory. At 230 words a minute, a track's minutes × 230 is your word budget. Land within 10% of it.
 3. **Tag it with 1 to 3 moods** from [`src/_data/moodTags.json`](src/_data/moodTags.json).
 

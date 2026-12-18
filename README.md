@@ -28,10 +28,19 @@ A track's length sets its **word budget** at 230 words a minute (`src/_data/site
 ```bash
 npm install
 npm start            # live preview at http://localhost:8080
-npm run new -- "My title" --duration 4:21 --url https://open.spotify.com/track/... --moods wistful,curious
+npm run lookup -- "Horses" "Jesse Welles"     # length, word budget, Spotify/Apple Music/YouTube links, lyrics link
+npm run new -- "My title" --track "Horses" --artist "Jesse Welles" --moods defiant,curious
 npm run check        # word budget, mood tags and front matter for every entry
 npm run build        # writes the site to _site/
 ```
+
+## Song lookup
+
+`npm run lookup` runs on your own machine. It finds a track's official length and Apple Music link (Apple's free iTunes Search API, no account), a YouTube link, a Spotify link and a link to its lyrics on Genius, then works out the word budget. `npm run new` does the same lookup and starts an empty draft entry with it all filled in.
+
+Without a Spotify key the Spotify link is a search link that opens the song in one tap. For exact Spotify track links and the Spotify player, create a free app at [developer.spotify.com](https://developer.spotify.com/dashboard) and set `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET` in your shell.
+
+Lyrics are only ever linked for the writer's reference. They're never downloaded or stored, and they never go in a read.
 
 ## Layout
 
