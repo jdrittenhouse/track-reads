@@ -10,9 +10,9 @@ moods: [defiant, curious]
 track:
   title: "Good Morning America"
   artist: "Jesse Welles"
-  url: https://www.youtube.com/watch?v=6vFeAxg0ixY
+  url: https://open.spotify.com/track/0FTlf5MFPiZQqaZcb3Xm5t
   duration: "3:33"
-  spotify: https://open.spotify.com/search/Good%20Morning%20America%20Jesse%20Welles
+  spotify: https://open.spotify.com/track/0FTlf5MFPiZQqaZcb3Xm5t
   apple: https://music.apple.com/us/album/good-morning-america/6834072062?i=6834072063
   youtube: https://www.youtube.com/watch?v=6vFeAxg0ixY
 image: ""                # optional: /images/your-image.jpg (put the file in src/images/)

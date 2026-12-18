@@ -10,9 +10,9 @@ moods: [defiant, brooding]
 track:
   title: "Horses"
   artist: "Jesse Welles"
-  url: https://www.youtube.com/watch?v=YWKbxok7Shs
+  url: https://open.spotify.com/track/2xvIz18sQhhNWsjnVTo8OS
   duration: "3:35"
-  spotify: https://open.spotify.com/search/Horses%20Jesse%20Welles
+  spotify: https://open.spotify.com/track/2xvIz18sQhhNWsjnVTo8OS
   apple: https://music.apple.com/us/album/horses/1790226091?i=1790226097
   youtube: https://www.youtube.com/watch?v=YWKbxok7Shs
 image: ""                # optional: /images/your-image.jpg (put the file in src/images/)
