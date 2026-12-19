@@ -25,7 +25,7 @@ The chips caught in his beard scraped across the pillow as he stirred. Hearing t
 
 "Were you still sleeping?! Who is the lazy butt now?" She laughed. "It's alright, but you have to get up, we're going sledding at the big hill, Grandma said." She added the last bit as if it were a declaration from royalty.
 
-You have to get up... Her voice echoed in his head, she had been laughing at his haggard appearance. He had been by her side for days; holding her hand and watching her fade. The vibrant woman whose laugh could, even at the most uncomfortable moments, light up a world was leaving them...."Get up every day and be there for our little ray of sunshine".. The memory broke through. He looked down at his little daughter, four years old, and beaming with excitement for the coming adventure.
+*"You have to get up..."* Her voice echoed in his head, she had been laughing at his haggard appearance. He had been by her side for days; holding her hand and watching her fade. The vibrant woman whose laugh could, even at the most uncomfortable moments, light up a world was leaving them... *"Get up every day and be there for our little ray of sunshine."* The memory broke through. He looked down at his little daughter, four years old, and beaming with excitement for the coming adventure.
 
 "Well, if Grandma said, I guess I better get up." He feigned a stretch and swung his arms down, wrapped them around the little girl and scooped her up. "Oh no, now you're in big trouble," he said, taking on the role of a tickle monster as he kissed her cheeks and tickled her.
 
