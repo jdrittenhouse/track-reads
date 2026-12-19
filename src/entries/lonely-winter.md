@@ -23,15 +23,13 @@ The chips caught in his beard scraped across the pillow as he stirred. Hearing t
 
 "Daaaaddy?" Her tiny voice sang as the door swung slowly open and the light of midday came pouring into the room.
 
-"Were you still sleeping?! Who is the lazy butt now?" She laughed.
+"Were you still sleeping?! Who is the lazy butt now?" She laughed. "It's alright, but you have to get up, we're going sledding at the big hill, Grandma said." She added the last bit as if it were a declaration from royalty.
 
-"It's alright, but you have to get up, we're going sledding at the big hill, Grandma said." She added the last bit as if it were a declaration from royalty.
-
-*You have to get up...* Her voice echoed in his head. He sat by her side, held her hand and watched her fade into a shell of the vibrant woman who commanded joy and laughter to follow her and bring light to all those around. It was now mid-February, a little over two months since they said goodbye to the warmest and brightest light in their lives. He looked down at his daughter, 4 years old and beaming.
+You have to get up... Her voice echoed in his head, she had been laughing at his haggard appearance. He had been by her side for days; holding her hand and watching her fade. The vibrant woman whose laugh could, even at the most uncomfortable moments, light up a world was leaving them...."Get up every day and be there for our little ray of sunshine".. The memory broke through. He looked down at his little daughter, four years old, and beaming with excitement for the coming adventure.
 
 "Well, if Grandma said, I guess I better get up." He feigned a stretch and swung his arms down, wrapped them around the little girl and scooped her up. "Oh no, now you're in big trouble," he said, taking on the role of a tickle monster as he kissed her cheeks and tickled her.
 
-They laughed as he carried her out the door. His mother-in-law was waiting at the end of the hall, and her eyes swelled. For almost two months she barely saw this man who once would have done anything to make her daughter and granddaughter perform the role he was born to play, dad. Two months felt like years, but here he was, and she was in heaven.
+They laughed as he carried her out the door. His mother-in-law was waiting at the end of the hall, and her eyes swelled. For the first time in what felt like years the innocent fun loving man her daughter fell in love with was there.
 
 "Good morning, hope we didn't come too early." She poked at him a little, and a grin spread across her face.
 
@@ -41,20 +39,20 @@ They laughed as he carried her out the door. His mother-in-law was waiting at th
 
 "SMELLY! That's it..." He resumed the tickling at a feverish pace.
 
-The man and his daughter lived, really lived, just the two of them for almost 14 years.
+The sledding at the park turned into skinned knees in the spring and summer, which eventually led to dance recitals, softball practices, volleyball practices, school Christmas programs, middle school dances, Homecomings, school choir, driving lessons and already one prom.
 
-"Dad's always sad," she stated confidently as she bit into the sandwich.
+"Dad's always sad," she stated confidently as she bit into the sandwich. She and her grandma stopped for lunch while out dress shopping for senior prom.
 
-"What are you talking about?" Her much grayer grandma scoffed. "That man has been building a dream life and raising a beautiful daughter."
+"What are you talking about?" Her much grayer grandma scoffed.
 
-"He misses Mom. It's so weird, I don't really remember her, I can't picture her face, but I know her, and I know him. He's just lonely, and I feel like I'm abandoning him leaving for college in the fall. I know that's more than six months out, but still. Check in on him, please."
+"He misses my Mom. It's so weird, I don't really remember her, I can't picture her face…. but I know he's sad, he talks about days like today as being something I would have loved doing with her. I'll be gone in the fall, please check in on him."
 
-"You really are just like her. If the world loved the way you do, the world would be a much brighter place."
+"You really are just like her. If the world loved the way you do, the world would be a much brighter place." Her grandma squeezed her hand. "I do know one thing. If that man ever decides to open his heart to someone, they will be one of the luckiest people in the world. The man has a huge heart, it's his nature, and I do think that there is a part of that heart that is still frozen."
 
-"He says that all the time, it's how I know he's sad. I know she was amazing, everyone still talks about her, and everyone says all the time how much I remind them of her. Do you think I make it hard for him to be happy? Not me, but just the memories that come with seeing me?"
+The months left of just the two of them were gone in a blink. He sat in silence as the plane touched down coming back home, the second hardest goodbye of his life was behind him. He moved from his seat, out the gate of the airport, trekked the long walk to parking and hopped into his car. As his hands gripped the wheel the deluge of tears began, the years of memories and grief he held back were pouring out as he turned the car out of his lane to leave the parking lot.
 
-"I do know one thing. If that man ever decides to open his heart to someone, they will be one of the luckiest people in the world. That man loves, it's his nature, and I do think that there is a part of that big heart still frozen."
+There was a sudden loud crash, as his car smacked into a car with its flashers on.
 
-Months came and went too fast, and the tearful goodbyes were over. He sat in silence as the plane touched down for home after leaving her at her dorm. Now further away from the last fragment of her light he had been in so long. He moved through the airport, trekked the long walk to parking and hopped into his car. His eyes finally unleashed the deluge of tears. As he pulled around the corner to get out of the parking lot, he smacked into the rear end of a car that had stopped in the middle of the lane with its lights off.
+He stepped from his car.
 
-"I am so sorry, I don't know what happened, I just..." He trailed off as he looked into the face of a laughing woman. The sound of her laughter melted something inside him. The two stood there in the moment, smiles on their faces, in the middle of a traffic accident.
+"I am so sorry, I don't know what happened, I just..." He trailed off as he looked into the face of a laughing woman. The sound of her laughter melted something inside him. The two stood there in the moment, smiles on their faces, in the middle of a traffic accident. In that moment the world was a little brighter.
