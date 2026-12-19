@@ -228,3 +228,14 @@ nav a:hover { color: var(--ink); }
 
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; text-align: center; padding: 30px 20px 50px; }
 .site-footer p { margin: 4px 0; }
+
+/* Read-along: words light up with the song */
+.entry-body .w { transition: opacity .35s ease, background-color .2s ease; border-radius: 4px; }
+.entry.is-following .entry-body .w { opacity: .38; }
+.entry.is-following .entry-body .w.is-read { opacity: 1; }
+.entry.is-following .entry-body .w.is-now {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+@media (prefers-reduced-motion: reduce) { .entry-body .w { transition: none; } }
+.pace { font-size: 13.5px; font-weight: 500; color: var(--muted); }

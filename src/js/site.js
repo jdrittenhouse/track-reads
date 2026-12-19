@@ -1,4 +1,4 @@
-// Track Reads: reading list, mood mixer, and the read-along clock. No dependencies.
+// Track Reads: reading list, mood mixer, budget calculator. Entry pages also load readalong.js.
 (() => {
   const BASE = window.TR_BASE || "/";
   const KEY = "track-reads:list";
@@ -69,74 +69,6 @@
       status.innerHTML = `${chosen.length} read${chosen.length === 1 ? "" : "s"}, ${fmt(total)} total. <a href="${BASE}reading-list/">Open your list →</a>`;
     });
   }
-
-  /* ---------- entry: read along with the song ---------- */
-  const entry = $(".entry[data-seconds]");
-  if (entry) {
-    const total = Number(entry.dataset.seconds);
-    const body = $(".entry-body", entry);
-    const songBar = $("[data-song-bar]"), readBar = $("[data-read-bar]");
-    const pill = document.createElement("div");
-    pill.className = "pace-pill"; pill.hidden = true; pill.setAttribute("aria-live", "polite");
-    pill.innerHTML = `<span data-pill-text></span><button type="button" data-pill-stop>Stop</button>`;
-    document.body.append(pill);
-    let start = null, timer = null;
-
-    const readFraction = () => {
-      const r = body.getBoundingClientRect();
-      const span = r.height - window.innerHeight * 0.6;
-      return Math.min(1, Math.max(0, (window.innerHeight * 0.4 - r.top) / Math.max(span, 1)));
-    };
-    function tick() {
-      const read = readFraction();
-      readBar.style.width = `${read * 100}%`;
-      if (start === null) return;
-      const elapsed = Math.min(total, (Date.now() - start) / 1000);
-      const song = elapsed / total;
-      songBar.style.width = `${song * 100}%`;
-      const diff = (read - song) * total; // seconds ahead (+) or behind (-)
-      let msg;
-      if (elapsed >= total) msg = read > 0.95 ? "Song's over. Perfect landing ✨" : "Song's over. Take your time.";
-      else if (Math.abs(diff) < 12) msg = `On the beat · ${fmt(total - elapsed)} left`;
-      else if (diff > 0) msg = `${fmt(diff)} ahead of the song · slow down and listen`;
-      else msg = `${fmt(-diff)} behind the song`;
-      $("[data-pill-text]", pill).textContent = msg;
-      if (elapsed >= total) stop(false);
-    }
-    function stop(hide = true) {
-      clearInterval(timer); timer = null;
-      if (hide) { pill.hidden = true; start = null; songBar.style.width = "0"; }
-    }
-    $("[data-start-reading]")?.addEventListener("click", (e) => {
-      start = Date.now(); pill.hidden = false;
-      e.currentTarget.textContent = "↺ Restart the clock";
-      clearInterval(timer); timer = setInterval(tick, 500); tick();
-      body.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-    $("[data-pill-stop]", pill).addEventListener("click", () => stop());
-    window.addEventListener("scroll", tick, { passive: true });
-    tick();
-  }
-
-  /* ---------- favourite player: remembered per device ---------- */
-  const PKEY = "track-reads:player";
-  const box = $("[data-embed-box]");
-  function usePlayer(service, remember) {
-    const link = $(`[data-listen="${service}"]`);
-    if (!link) return;
-    if (remember) localStorage.setItem(PKEY, service);
-    $$("[data-listen]").forEach((a) => a.classList.toggle("is-preferred", a.dataset.listen === service));
-    if (box && link.dataset.embed) {
-      const frame = $("iframe", box);
-      if (frame.src !== link.dataset.embed) frame.src = link.dataset.embed;
-      box.className = `embed embed--${service}`;
-      $$("[data-player]", box).forEach((b) => b.setAttribute("aria-pressed", b.dataset.player === service));
-    }
-  }
-  $$("[data-player]").forEach((b) => b.addEventListener("click", () => usePlayer(b.dataset.player, true)));
-  $$("[data-listen]").forEach((a) => a.addEventListener("click", () => localStorage.setItem(PKEY, a.dataset.listen)));
-  const fav = localStorage.getItem(PKEY);
-  if (fav) usePlayer(fav, false);
 
   /* ---------- reading list page ---------- */
   const listEl = $("[data-reading-list]");

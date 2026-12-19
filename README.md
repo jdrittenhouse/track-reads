@@ -21,7 +21,7 @@ Hosting is cheap, but editing, moderation and translation take real time. If you
 
 ## How the timing works
 
-A track's length sets its **word budget** at 230 words a minute (`src/_data/site.json`). A 4:21 track gets 1,001 words, and a read passes the check if it lands within 10% of that. The budget, count and track embed are computed for every entry at build time, and each page has a "Start the clock" button that shows readers whether they're ahead of or behind the song.
+A track's length sets its **word budget** at 230 words a minute (`src/_data/site.json`). A 4:21 track gets 1,001 words, and a read passes the check if it lands within 10% of that. The budget, count and track embed are computed for every entry at build time, and each page lights up the words in time with the song (read-along). The Spotify and YouTube players report where the song is, so the highlighting follows the actual music. Pauses come at commas, periods and paragraph ends, dialogue runs a little faster, and the whole read is stretched to end with the track. With Apple Music, "Start the clock" runs a timer instead.
 
 ## Run it locally
 

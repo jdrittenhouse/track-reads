@@ -20,7 +20,7 @@ bodyClass: entry-page
 
   <aside class="player">
     <div class="player-info">
-      <p class="player-label">Press play, then read</p>
+      <p class="player-label">Press play, then read along</p>
       <p class="player-track">♪ <strong>{{ track.title }}</strong> · {{ track.artist }} <span class="muted">({{ seconds | duration }})</span></p>
       <p class="player-budget">{{ wordCount }} words, written to a budget of {{ budget }} ({{ site.wordsPerMinute }} words a minute)</p>
       <div class="player-actions">
@@ -52,3 +52,5 @@ bodyClass: entry-page
     <p class="entry-end">♪ That's the song. <a href="{{ ('/moods/' + moods[0] + '/') | url }}">More {{ moodTags[moods[0]].label | lower }} reads →</a></p>
   </footer>
 </article>
+
+<script src="{{ '/js/readalong.js' | url }}" defer></script>
