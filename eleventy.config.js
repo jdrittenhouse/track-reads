@@ -18,7 +18,9 @@ export default function (eleventyConfig) {
     seconds: (data) => (data.track ? parseDuration(data.track.duration) : undefined),
     budget: (data) => (data.track ? wordBudget(parseDuration(data.track.duration)) : undefined),
     budgetRange: (data) => (data.track ? budgetRange(wordBudget(parseDuration(data.track.duration))) : undefined),
-    embed: (data) => (data.track ? trackEmbed(data.track.url) : undefined),
+    // YouTube is the default player: it plays the full song for everyone. Spotify embeds
+    // only play a 30-second preview unless the browser is signed in to Spotify.
+    embed: (data) => (data.track ? trackEmbed(data.track.youtube || data.track.url) : undefined),
     listen: (data) => (data.track ? trackLinks(data.track) : []),
     wordCount: (data) => (data.track && data.page?.inputPath ? countWords(fs.readFileSync(data.page.inputPath, "utf8")) : undefined),
   });

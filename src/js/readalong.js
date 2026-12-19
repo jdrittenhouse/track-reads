@@ -101,8 +101,10 @@
   const say = (msg) => { if (note) { note.hidden = !msg; note.textContent = msg || ""; } };
 
   let source = null; // "spotify" | "youtube" | "clock"
+  let stopped = false; // reader pressed Stop: ignore the player until it plays again
   function setTime(t, playing, from) {
-    if (playing) { source = from; if (from !== "clock") stopClock(); }
+    if (stopped && !playing) return;
+    if (playing) { stopped = false; source = from; if (from !== "clock") stopClock(); }
     if (from !== source && source) return;
     following = playing || t > 0;
     entry.classList.toggle("is-following", following);
@@ -112,17 +114,25 @@
     songBar.style.width = `${Math.min(1, t / TOTAL) * 100}%`;
     paint(t);
   }
+  // The player is busy (an ad, buffering) but the song hasn't started moving yet.
+  function waiting(from, t) {
+    stopped = false; stopClock(); source = from;
+    entry.classList.add("is-following");
+    pill.hidden = false;
+    $("[data-pill-text]", pill).textContent = t > 0.2 ? `♪ ${fmt(t)} · waiting for the song…` : "♪ Waiting for the song to start…";
+    paint(t);
+  }
   function reset() {
     stopClock(); source = null; following = false; paint(0);
     entry.classList.remove("is-following"); pill.hidden = true; songBar.style.width = "0";
   }
-  $("[data-pill-stop]", pill).addEventListener("click", () => { pausePlayer(); reset(); });
+  $("[data-pill-stop]", pill).addEventListener("click", () => { stopped = true; pausePlayer(); reset(); });
 
   let clockStart = null, clockTimer = null;
   function stopClock() { clearInterval(clockTimer); clockTimer = null; clockStart = null; }
   const startBtn = $("[data-start-reading]");
   startBtn?.addEventListener("click", () => {
-    stopClock(); source = "clock";
+    stopClock(); source = "clock"; stopped = false;
     clockStart = Date.now();
     clockTimer = setInterval(() => {
       const t = (Date.now() - clockStart) / 1000;
@@ -209,12 +219,23 @@
         let poll = null;
         const player = new YT.Player(frame, {
           events: {
+            // Ads: while an ad runs, the song's own clock (getCurrentTime) doesn't move.
+            // So the words only advance when the song's time actually moves forward,
+            // and until then the reader sees "waiting for the song".
             onStateChange: (e) => {
               clearInterval(poll);
-              const playing = e.data === YT.PlayerState.PLAYING;
-              const tick = () => setTime(player.getCurrentTime(), playing, "youtube");
+              const active = e.data === YT.PlayerState.PLAYING || e.data === YT.PlayerState.BUFFERING;
+              let lastT = -1, lastMove = 0;
+              const tick = () => {
+                const t = player.getCurrentTime() || 0;
+                const now = Date.now();
+                if (t !== lastT) { lastT = t; lastMove = now; }
+                const songMoving = e.data === YT.PlayerState.PLAYING && t > 0.2 && now - lastMove < 700;
+                if (active && !songMoving) waiting("youtube", t);
+                else setTime(t, songMoving, "youtube");
+              };
               tick();
-              if (playing) poll = setInterval(tick, 150);
+              if (active) poll = setInterval(tick, 150);
             },
           },
         });
