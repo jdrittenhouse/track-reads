@@ -235,7 +235,7 @@ nav a:hover { color: var(--ink); }
   border-radius: 4px;
   transition: opacity .35s ease, background-color 1.4s ease-out, box-shadow 1.4s ease-out;
 }
-.entry.is-following .entry-body .w { opacity: .38; }
+.entry.is-following .entry-body .w { opacity: .16; }
 .entry.is-following .entry-body .w.is-read { opacity: 1; }
 .entry.is-following .entry-body .w.is-now {
   background: color-mix(in srgb, var(--accent) 18%, transparent);
