@@ -25,7 +25,7 @@ The chips caught in his beard scraped across the pillow as he stirred. Hearing t
 
 "Were you still sleeping?! Who is the lazy butt now?" She laughed. "It's alright, but you have to get up, we're going sledding at the big hill, Grandma said." She added the last bit as if it were a declaration from royalty.
 
-*"You have to get up..."* His wife's voice echoed in his head, she had been laughing at his haggard appearance. He had been by her side for days; holding her hand and watching her fade. The vibrant woman whose laugh could, even at the most uncomfortable moments, light up a world was leaving them... *"Get up every day and be there for our little ray of sunshine."* The memory broke through. He looked down at his little daughter, four years old, and beaming with excitement for the coming adventure.
+*"You have to get up..."* His wife's voice echoed in his head. He had been by her side for days; holding her hand and watching her fade. The vibrant woman whose laugh could, even at the most uncomfortable moments, light up a world was leaving them... *"Get up every day and be there for our little ray of sunshine."* She had said this as she was laughing at his haggard appearance, much like his daughter was now. The memory broke through. He looked down at his little daughter, four years old, and beaming with excitement for the coming adventure.
 
 "Well, if Grandma said, I guess I better get up." He feigned a stretch and swung his arms down, wrapped them around the little girl and scooped her up. "Oh no, now you're in big trouble," he said, taking on the role of a tickle monster as he kissed her cheeks and tickled her.
 
@@ -39,19 +39,21 @@ They laughed as he carried her out the door. His mother-in-law was waiting at th
 
 "SMELLY! That's it..." He resumed the tickling at a feverish pace.
 
-The sledding at the park turned into skinned knees in the spring and summer, which eventually led to dance recitals, softball practices, volleyball practices, school Christmas programs, middle school dances, Homecomings, school choir, driving lessons and already one prom.
+The sledding at the park turned into skinned knees in the spring, summer brought t-ball, and before he could catch his breath came dance recitals, softball practices, volleyball practices, school Christmas programs, middle school dances, Homecomings, school choir, driving lessons and already one prom.
 
 "Dad's always sad," she stated confidently as she bit into the sandwich. She and her grandma stopped for lunch while out dress shopping for senior prom.
 
 "What are you talking about?" Her much grayer grandma scoffed.
 
-"He misses my Mom. It's so weird, I don't really remember her, I can't picture her face…. but I know he's sad, he talks about days like today as being something I would have loved doing with her. I'll be gone in the fall, please check in on him."
+"He misses my Mom. It's so weird, I don't really remember her, I can't picture her face... but I know he's sad, he talks about days like today as being something I would have loved doing with her. I'll be gone in the fall, please check in on him."
 
 "You really are just like her. If the world loved the way you do, the world would be a much brighter place." Her grandma squeezed her hand. "I do know one thing. If that man ever decides to open his heart to someone, they will be one of the luckiest people in the world. The man has a huge heart, it's his nature, and I do think that there is a part of that heart that is still frozen."
 
-The months left of just the two of them were gone in a blink. He sat in silence as the plane touched down coming back home, the second hardest goodbye of his life was behind him. He moved from his seat, out the gate of the airport, trekked the long walk to parking and hopped into his car. As his hands gripped the wheel the deluge of tears began, the years of memories and grief he held back were pouring out as he turned the car out of his lane to leave the parking lot.
+---
 
-There was a sudden loud crash, as his car smacked into a car with its flashers on.
+The months left of just father and daughter were gone in a blink. He sat in silence as the plane touched down coming back home, the second hardest goodbye of his life was behind him. He moved from his seat, out the gate of the airport, trekked the long walk to parking and hopped into his car. As his hands gripped the wheel the tears couldn't be stopped; the years of memories and grief he held back were pouring out as he turned the car out of his lane to leave the parking lot.
+
+SMACK! The sudden collision into a stalled car brought his attention immediately back to the road.
 
 He stepped from his car.
 
