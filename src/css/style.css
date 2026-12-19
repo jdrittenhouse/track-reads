@@ -239,3 +239,9 @@ nav a:hover { color: var(--ink); }
 }
 @media (prefers-reduced-motion: reduce) { .entry-body .w { transition: none; } }
 .pace { font-size: 13.5px; font-weight: 500; color: var(--muted); }
+
+/* Contribute: one big, friendly way in */
+.submit-cta { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; text-align: center; font-family: var(--sans); font-size: 16px; }
+.btn-big { font-size: 19px; padding: 14px 30px; }
+.submit-cta p { margin: 14px auto 0; max-width: 46ch; color: var(--muted); }
+.submit-alt { font-size: 13.5px; }
