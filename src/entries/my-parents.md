@@ -1,7 +1,7 @@
 ---
 title: "My Parents"
 description: ""      # optional one-line teaser, yours to write
-author: "Justin"
+author: "Justin Rittenhouse"
 authorUrl: ""            # optional: your site or profile
 authorLocation: ""       # optional: e.g. "Lisbon, Portugal"
 date: 2026-12-18
