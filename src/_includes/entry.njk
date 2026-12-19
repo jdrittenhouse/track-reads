@@ -2,7 +2,7 @@
 layout: base.njk
 bodyClass: entry-page
 ---
-<article class="entry" data-seconds="{{ seconds }}" data-slug="{{ page.fileSlug }}">
+<article class="entry" data-seconds="{{ seconds }}" data-finish="{{ track.finish | json }}" data-slug="{{ page.fileSlug }}">
   <div class="song-progress" aria-hidden="true">
     <div class="song-progress-track" data-song-bar></div>
     <div class="song-progress-read" data-read-bar></div>

@@ -12,6 +12,7 @@ track:
   artist: "The Beatles"
   url: https://open.spotify.com/track/6dGnYIeXmHdcikdzNNDMm2
   duration: "3:06"
+  finish: "3:00"
   spotify: https://open.spotify.com/track/6dGnYIeXmHdcikdzNNDMm2
   apple: https://music.apple.com/us/album/here-comes-the-sun/1441164426?i=1441164589
   youtube: https://www.youtube.com/watch?v=xUNqsfFUwhY

@@ -31,6 +31,8 @@ for (const file of files) {
   for (const m of ms) if (!moods[m]) errors.push(`unknown mood "${m}". Choose from: ${Object.keys(moods).join(", ")}`);
 
   const seconds = parseDuration(t.duration);
+  for (const [k, v] of Object.entries(t.finish && typeof t.finish === "object" ? t.finish : t.finish ? { finish: t.finish } : {}))
+    if (Number.isNaN(parseDuration(String(v))) && !(Number(v) > 0)) errors.push(`track.finish ${k === "finish" ? "" : `(${k}) `}should look like "3:00" (got ${v})`);
   if (t.duration && Number.isNaN(seconds)) errors.push(`track.duration should look like "4:21" (got ${t.duration})`);
   else if (seconds) {
     const budget = wordBudget(seconds), { min, max } = budgetRange(budget), words = countWords(raw);

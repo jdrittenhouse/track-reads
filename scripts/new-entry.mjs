@@ -42,6 +42,7 @@ const tpl = fs.readFileSync("templates/entry-template.md", "utf8")
   .replace(/^date: .*$/m, `date: ${new Date().toISOString().slice(0, 10)}`)
   .replace(/^draft: .*$/m, "draft: true")
   .replace(/^  duration: .*$/m, `  duration: "${formatDuration(seconds)}"`)
+  .replace(/^  finish:.*$/m, `  finish: "${formatDuration(Math.max(10, seconds - 4))}"   # when the read-along finishes; move it earlier if the song fades out sooner`)
   .replace(/^  url: .*$/m, `  url: ${url || "https://open.spotify.com/track/REPLACE_ME"}`)
   .replace(/^  spotify:.*$/m, `  spotify: ${found?.spotifyUrl || ""}`)
   .replace(/^  apple:.*$/m, `  apple: ${found?.appleUrl || ""}`)
@@ -54,6 +55,7 @@ fs.writeFileSync(file, tpl);
 console.log(`\nCreated ${file}`);
 console.log(`♪ ${track} · ${artist}  ${formatDuration(seconds)}`);
 console.log(`Word budget: ${budget} words (aim for ${min}–${max}) at ${site.wordsPerMinute} wpm`);
+console.log(`Read-along finishes at ${formatDuration(Math.max(10, seconds - 4))} (4 seconds before the end). Listen to the ending and change track.finish if the music stops sooner.`);
 if (url) console.log(`Player: ${url}`);
 for (const [k, v] of [["Spotify", found?.spotifyUrl], ["Apple Music", found?.appleUrl], ["YouTube", found?.youtubeUrl]]) if (v) console.log(`${k}: ${v}`);
 if (found?.lyricsUrl) console.log(`Lyrics to read while you write (never paste them in): ${found.lyricsUrl}`);

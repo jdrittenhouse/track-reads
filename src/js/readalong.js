@@ -2,7 +2,9 @@
 //
 // Timing: every word gets a weight. Commas, periods and paragraph ends add a pause,
 // dialogue runs a little faster, longer words take a little longer. The weights are
-// then stretched so the last word lands as the track ends.
+// then stretched so the last word lands a few seconds before the music ends (songs
+// usually trail off in a fade or a ringing chord). A read can set that moment itself
+// with track.finish, per player if their versions differ.
 //
 // Clock: the Spotify and YouTube players report where the song is, so the words
 // follow the actual music (pause, scrub, it follows). Apple Music's player can't
@@ -15,6 +17,20 @@
   if (!entry) return;
 
   const TOTAL = Number(entry.dataset.seconds);
+  // When the last word should land. Default: a few seconds before the player's own
+  // length (YouTube uploads often run longer or shorter than the album version).
+  const LEAD = 4;
+  const toSec = (v) => (typeof v === "number" ? v : /^\d+:\d{1,2}$/.test(String(v)) ? String(v).split(":").reduce((m, x) => m * 60 + Number(x), 0) : Number(v));
+  let finishCfg = null;
+  try { finishCfg = JSON.parse(entry.dataset.finish || "null"); } catch {}
+  const playerLength = {}; // seconds, as each player reports it
+  function endFor(src) {
+    const pick = finishCfg && typeof finishCfg === "object" ? (finishCfg[src] ?? finishCfg.default) : finishCfg;
+    const set = pick != null && pick !== "" ? toSec(pick) : NaN;
+    if (set > 0) return set;
+    return Math.max(10, (playerLength[src] || TOTAL) - LEAD);
+  }
+  let END = endFor("clock");
   const body = $(".entry-body", entry);
   const songBar = $("[data-song-bar]"), readBar = $("[data-read-bar]");
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -61,20 +77,22 @@
     if (words.length > firstInBlock) words[words.length - 1].w += PAUSE.paragraph;
   }
   if (!words.length) return;
-  // Each word's start time, stretched over the whole track.
+  // Each word's start, as a fraction of the read; times come from END.
   const weightTotal = words.reduce((a, x) => a + x.w, 0);
   let acc = 0;
-  for (const x of words) { x.t = (acc / weightTotal) * TOTAL; acc += x.w; }
+  for (const x of words) { x.f = acc / weightTotal; acc += x.w; }
+  // The last word has its full beat before END, so it lands with time to spare.
 
   /* ---------- 2. paint the current word ---------- */
   let shown = -1, following = false, userScrolledAt = 0;
   const findWord = (t) => { // last word whose start time is <= t
+    const f = t / END;
     let lo = 0, hi = words.length - 1;
-    while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (words[mid].t <= t) lo = mid; else hi = mid - 1; }
+    while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (words[mid].f <= f) lo = mid; else hi = mid - 1; }
     return lo;
   };
   function paint(t) {
-    const i = t <= 0 ? -1 : findWord(Math.min(t, TOTAL));
+    const i = t <= 0 ? -1 : findWord(Math.min(t, END));
     if (i === shown) return;
     if (i > shown) for (let k = Math.max(shown, 0); k <= i; k++) words[k].el.classList.add("is-read");
     else for (let k = i + 1; k <= shown; k++) words[k].el.classList.remove("is-read");
@@ -106,6 +124,7 @@
     if (stopped && !playing) return;
     if (playing) { stopped = false; source = from; if (from !== "clock") stopClock(); }
     if (from !== source && source) return;
+    END = endFor(from || "clock");
     following = playing || t > 0;
     entry.classList.toggle("is-following", following);
     pill.hidden = !following;
@@ -199,6 +218,7 @@
           let warned = false;
           ctl.addListener("playback_update", (e) => {
             const { position, duration, isPaused } = e.data;
+            if (duration >= 60000) playerLength.spotify = duration / 1000; // not the 30s preview
             if (!warned && duration && duration < 60000 && TOTAL > 60) {
               warned = true;
               say("Spotify is playing a 30-second preview. Sign in to Spotify in this browser for the full song, or switch to YouTube.");
@@ -228,6 +248,8 @@
               let lastT = -1, lastMove = 0;
               const tick = () => {
                 const t = player.getCurrentTime() || 0;
+                const len = player.getDuration?.();
+                if (len > 60) playerLength.youtube = len;
                 const now = Date.now();
                 if (t !== lastT) { lastT = t; lastMove = now; }
                 const songMoving = e.data === YT.PlayerState.PLAYING && t > 0.2 && now - lastMove < 700;

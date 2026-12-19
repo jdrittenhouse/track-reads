@@ -17,6 +17,7 @@ track:
   apple:
   youtube:
   duration: "4:21"       # the track's length; this sets your word budget
+  finish:                # optional: when the read-along should finish, like "4:15". Blank = 4 seconds before the song ends.
 image: ""                # optional: /images/your-image.jpg (put the file in src/images/)
 imageAlt: ""             # required if you add an image: describe it
 ---
